@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "mutate": [
+    "{apps,packages}/*/src/**/*.{ts,tsx,js,jsx}",
+    "packages/*/*.{ts,js}",
+    "!**/__tests__/**",
+    "!**/*.{test,spec}.*",
+    "!**/*.d.ts"
+  ],
+  "concurrency": 1,
+  "reporters": ["clear-text", "html", "progress"]
+}

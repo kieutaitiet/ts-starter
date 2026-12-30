@@ -1,0 +1,6 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  // Ranh giới import do .dependency-cruiser.cjs kiểm tra.
+  "ignorePatterns": [".claude/**"],
+  "rules": { "circular-dependency": "error" }
+}

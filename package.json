@@ -1,0 +1,30 @@
+{
+  "name": "ts-starter",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "vitest run --no-file-parallelism --passWithNoTests",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "eslint . --no-error-on-unmatched-pattern",
+    "check": "fallow",
+    "check:imports": "depcruise apps packages",
+    "test:mutation": "stryker run"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "^10.3.0",
+    "@stryker-mutator/vitest-runner": "^10.3.0",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
+    "fallow": "^4.1.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  }
+}
