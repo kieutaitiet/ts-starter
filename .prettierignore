@@ -1,0 +1,9 @@
+package-lock.json
+*.md
+.claude/
+dist/
+build/
+.next/
+out/
+coverage/
+reports/
