@@ -4,12 +4,13 @@ Monorepo npm workspaces: `apps/` (ứng dụng), `packages/` (dùng chung, hợp
 
 ## Lệnh (chạy ở thư mục gốc)
 
-`npm test`, `npm run build`, `npm run lint`, `npm run check` (Fallow), `npm run check:imports`. CI chạy đúng các lệnh này, chạy qua trước khi mở PR.
+`npm test`, `npm run build`, `npm run typecheck`, `npm run format:check` (sửa bằng `npm run format`), `npm run lint`, `npm run check` (Fallow), `npm run check:imports`. CI chạy đúng các lệnh này, chạy qua trước khi mở PR.
 
 `npm run test:mutation` (StrykerJS) đo test có bắt được lỗi không: chạy tay khi cần, chậm, giữ `concurrency: 1`, không nằm trong CI.
 
 ## Quy tắc
 
+- App và package TypeScript phải có script `typecheck` và `tsconfig` kế thừa `tsconfig.base.json` (test trong `tests/` kiểm).
 - Cấu trúc app theo bulletproof-react: `src/{app,components,features,hooks,lib,stores,types,utils,config}`, chỉ tạo thư mục thật sự dùng.
 - Chiều import: shared → features → app. Feature không import feature khác; `apps/*` không import lẫn nhau; `packages/*` không import `apps/*`. Luật nằm ở `.dependency-cruiser.cjs`.
 - Commit theo Conventional Commits, scope là khu vực: `fix(tasks): ...`

@@ -14,7 +14,19 @@ const casing = [
 ];
 
 export default [
-  { ignores: ['**/dist/**', '**/build/**', '**/.next/**', '**/out/**', '**/*.d.ts', '**/coverage/**', '**/reports/**', '**/.wrangler/**', '**/*.config.*'] },
+  {
+    ignores: [
+      '**/dist/**',
+      '**/build/**',
+      '**/.next/**',
+      '**/out/**',
+      '**/*.d.ts',
+      '**/coverage/**',
+      '**/reports/**',
+      '**/.wrangler/**',
+      '**/*.config.*',
+    ],
+  },
   {
     files: ['{apps,packages}/**/*.{ts,tsx,js,jsx,mjs}'],
     languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
@@ -33,7 +45,12 @@ export default [
       '@typescript-eslint/naming-convention': [
         'error',
         ...casing,
-        { selector: ['variable', 'parameter'], types: ['boolean'], format: ['PascalCase'], prefix: ['is', 'has', 'can', 'should'] },
+        {
+          selector: ['variable', 'parameter'],
+          types: ['boolean'],
+          format: ['PascalCase'],
+          prefix: ['is', 'has', 'can', 'should'],
+        },
         { selector: ['variable', 'parameter'], modifiers: ['destructured'], format: null },
       ],
     },
